@@ -1,0 +1,23 @@
+.admin {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 25px;
+}
+.panel {
+  background: white;
+  border: 1px solid #e1e7df;
+  padding: 25px;
+  border-radius: 9px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 14px 8px 0;
+}
+.check input {
+  accent-color: #245e49;
+}
+.group {
+  border-top: 1px solid #e1e7df;
+  margin-top: 25px;
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.cache
+.env
+data
+.git
+test-results
+playwright-report
+docs
+README.md

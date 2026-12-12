@@ -1,0 +1,41 @@
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login > section {
+  max-width: 460px;
+  padding: 70px 35px;
+  margin: auto;
+  width: 100%;
+}
+.login h1 {
+  font-size: 46px;
+  margin: 24px 0;
+}
+.login form {
+  margin-top: 30px;
+}
+.login form button {
+  width: 100%;
+  margin-top: 10px;
+}
+.login aside {
+  background: #183e34;
+  color: #eef4eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.login aside h2 {
+  font-size: 32px;
+}
+.outline-mark {
+  border: 1px solid #779386;
+  border-radius: 30px;
+  font-size: 100px;
+  padding: 24px 60px;
+  color: #a7c4ae;
+}

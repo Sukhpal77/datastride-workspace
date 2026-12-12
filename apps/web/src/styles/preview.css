@@ -1,0 +1,24 @@
+.public {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 25px;
+}
+.pdf canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  box-shadow: 0 3px 20px #0001;
+}
+.public pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 30px;
+  background: white;
+  border: 1px solid #dde5d7;
+  max-height: 70vh;
+  overflow: auto;
+}
+.public .notice {
+  display: block;
+}

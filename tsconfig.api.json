@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": ".",
+    "noEmit": false
+  },
+  "include": ["apps/api/**/*.ts", "packages/**/*.ts", "scripts/**/*.ts"]
+}

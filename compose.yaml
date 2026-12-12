@@ -1,0 +1,77 @@
+name: datastride-workspace
+services:
+  mongo:
+    image: mongo:8.0@sha256:a41c17abd625b1417858c7c316906cf295f219a8d2fa19340b96be04b3233908
+    command: [mongod, --replSet, rs0, --bind_ip_all]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    restart: unless-stopped
+  mongo-init:
+    image: mongo:8.0@sha256:a41c17abd625b1417858c7c316906cf295f219a8d2fa19340b96be04b3233908
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint:
+      [
+        mongosh,
+        "mongodb://mongo:27017/admin?directConnection=true",
+        --quiet,
+        --eval,
+      ]
+    command:
+      - "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}) }; let ready=false; for(let i=0;i<60;i++){if(db.hello().isWritablePrimary){ready=true;break};sleep(1000)};if(!ready)quit(1)"
+  seed:
+    build: .
+    image: datastride-workspace:local
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/datastride?replicaSet=rs0
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoPass123!}
+    command: [node, dist/scripts/seed.js]
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+  app:
+    build: .
+    image: datastride-workspace:local
+    init: true
+    ports: ["127.0.0.1:3000:3000"]
+    environment: &app-env
+      MONGODB_URI: mongodb://mongo:27017/datastride?replicaSet=rs0
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      STORAGE_ROOT: /data/files
+      NODE_ENV: production
+    volumes: [files:/data/files]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          "fetch('http://localhost:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  worker:
+    build: .
+    image: datastride-workspace:local
+    init: true
+    command: [node, dist/apps/api/src/worker.js]
+    environment: *app-env
+    volumes: [files:/data/files]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    restart: unless-stopped
+volumes:
+  mongo-data:
+  files:

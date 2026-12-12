@@ -1,0 +1,116 @@
+@media (max-width: 1000px) {
+  .workspace {
+    padding: 0 24px;
+  }
+  .shell {
+    grid-template-columns: 200px 1fr;
+  }
+  .sidebar {
+    padding: 24px 14px;
+  }
+  .table-head,
+  .file-row {
+    grid-template-columns: minmax(160px, 2fr) 60px 20px;
+  }
+  .table-head > :nth-child(2),
+  .table-head > :nth-child(4),
+  .file-row > :nth-child(2),
+  .file-row > :nth-child(4) {
+    display: none;
+  }
+  .upload {
+    flex-wrap: wrap;
+  }
+  .upload input {
+    max-width: 100%;
+    width: 100%;
+  }
+  .admin {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+    padding: 18px;
+    border-right: 0;
+    border-bottom: 1px solid #dde4d7;
+  }
+  .sidebar .eyebrow,
+  .sidebar-note {
+    display: none;
+  }
+  .sidebar nav {
+    display: flex;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  .nav {
+    padding: 10px;
+  }
+  .profile {
+    position: absolute;
+    right: 12px;
+    top: 15px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .profile small,
+  .profile strong {
+    display: none;
+  }
+  .workspace {
+    padding: 0 16px;
+  }
+  .heading {
+    gap: 10px;
+  }
+  .heading h1 {
+    font-size: 30px;
+  }
+  .heading .eyebrow {
+    font-size: 8px;
+  }
+  .secure {
+    display: none;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .count {
+    font-size: 10px;
+  }
+  .login {
+    display: block;
+  }
+  .login aside {
+    display: none;
+  }
+  .login > section {
+    padding-top: 50px;
+  }
+  .modal {
+    padding: 22px;
+  }
+  .table-head,
+  .file-row {
+    padding: 15px;
+    gap: 8px;
+    grid-template-columns: minmax(130px, 1fr) 55px 15px;
+  }
+  .upload {
+    padding: 16px;
+  }
+  footer span {
+    display: none;
+  }
+}
